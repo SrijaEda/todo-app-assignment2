@@ -1,38 +1,39 @@
-.App {
-  text-align: center;
-}
+/* Simple, clean, responsive styling */
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
+:root{ --accent:#2b7be3; --muted:#6b7280; --danger:#e05050; }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
+*{box-sizing:border-box}
+body{ margin:0; font-family:Inter,Arial,Helvetica,sans-serif; background:#f3f6fb; color:#0b1720; }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
+.wrap{ min-height:100vh; display:flex; align-items:center; justify-content:center; padding:28px; }
+.card{ width:100%; max-width:520px; background:white; border-radius:10px; padding:18px; box-shadow:0 8px 24px rgba(11,23,32,0.06); }
 
-.App-link {
-  color: #61dafb;
-}
+.title{ margin:0 0 10px; font-size:1.4rem; text-align:center; }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.input-row{ display:flex; gap:8px; margin-bottom:12px; }
+.input-row input{ flex:1; padding:10px 12px; border:1px solid #e6eef7; border-radius:8px; font-size:0.95rem; }
+.input-row button{ padding:10px 14px; border-radius:8px; border:none; background:var(--accent); color:white; cursor:pointer; }
+
+.tabs{ display:flex; gap:8px; justify-content:center; margin-bottom:12px; }
+.tabs button{ padding:8px 12px; border-radius:999px; border:1px solid transparent; background:transparent; cursor:pointer; }
+.tabs button.active{ background:linear-gradient(90deg,var(--accent),#1366d6); color:#fff; }
+
+.list-area{ min-height:120px; }
+.empty{ text-align:center; color:var(--muted); padding:20px; }
+
+.list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+.list li{ display:flex; align-items:center; justify-content:space-between; padding:10px; border-radius:8px; background: #fbfdff; border:1px solid #eef6ff; }
+.left{ display:flex; align-items:center; gap:10px; cursor:default; min-width:0; }
+.left input{ width:18px; height:18px; }
+.text{ font-size:0.96rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:300px; }
+.list li.done .text{ text-decoration:line-through; color:var(--muted); }
+
+.actions{ display:flex; gap:8px; }
+.actions button{ padding:6px 8px; border-radius:6px; border:none; cursor:pointer; font-size:0.9rem; }
+.actions .del{ background:transparent; color:var(--danger); }
+
+@media (max-width:520px){
+  .card{ padding:14px; }
+  .text{ max-width:160px; }
+  .input-row button{ padding:10px; }
 }
